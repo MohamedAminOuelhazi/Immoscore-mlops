@@ -223,6 +223,11 @@ __marimo__/
 .streamlit/secrets.toml
 
 #--- les trois lignes a ajouter ---
-data/**/*.csv # versionnees a l'atelier 3
-models/ # sorties du pipeline
-reports/ # metriques produites
+# versionnees a l'atelier 3
+data/**/*.csv
+
+# sorties du pipeline
+models/
+
+# metriques produites
+reports/
