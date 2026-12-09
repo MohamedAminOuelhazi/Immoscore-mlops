@@ -9,24 +9,24 @@ stages:
       size: 460676
     - path: src/data_process.py
       hash: md5
-      md5: 9c082efd238616f7ef2a92838dad1794
-      size: 1549
+      md5: a4b91f194678db7110e430c0a94103d1
+      size: 1545
     params:
       params.yaml:
-        process.corr_threshold: 0.6
+        process.corr_threshold: 0.5
     outs:
     - path: data/processed
       hash: md5
-      md5: 52971fb4f52bc7be66c8f1efa76cfd02.dir
-      size: 33600
+      md5: c3c0e26038a7cc70b414bcdbc655cdf2.dir
+      size: 57260
       nfiles: 1
   split:
     cmd: python src/split.py
     deps:
     - path: data/processed
       hash: md5
-      md5: 52971fb4f52bc7be66c8f1efa76cfd02.dir
-      size: 33600
+      md5: c3c0e26038a7cc70b414bcdbc655cdf2.dir
+      size: 57260
       nfiles: 1
     - path: src/split.py
       hash: md5
@@ -40,16 +40,16 @@ stages:
     outs:
     - path: data/split
       hash: md5
-      md5: fe80c0642fb45d91dcf33dc99cbab4fe.dir
-      size: 34799
+      md5: dfa02ec83d407339a1a7acab56c4d6e9.dir
+      size: 58516
       nfiles: 4
   train:
     cmd: python src/train.py
     deps:
     - path: data/split
       hash: md5
-      md5: fe80c0642fb45d91dcf33dc99cbab4fe.dir
-      size: 34799
+      md5: dfa02ec83d407339a1a7acab56c4d6e9.dir
+      size: 58516
       nfiles: 4
     - path: src/train.py
       hash: md5
@@ -58,26 +58,26 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: f2d0ec1ef6ab2f2eedcc42960e845d13
-      size: 730
+      md5: 0f39828922f65f0be093c01e40f79f62
+      size: 877
   evaluate:
     cmd: python src/eval.py
     deps:
     - path: data/split
       hash: md5
-      md5: fe80c0642fb45d91dcf33dc99cbab4fe.dir
-      size: 34799
+      md5: dfa02ec83d407339a1a7acab56c4d6e9.dir
+      size: 58516
       nfiles: 4
     - path: models/model.pkl
       hash: md5
-      md5: f2d0ec1ef6ab2f2eedcc42960e845d13
-      size: 730
+      md5: 0f39828922f65f0be093c01e40f79f62
+      size: 877
     - path: src/eval.py
       hash: md5
-      md5: e536e1fba7e67714c8926b1d56210bb7
-      size: 1900
+      md5: 091ab340b37d1a54e28dd7a0d20f08cc
+      size: 2763
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: ba4b0d5c77d0d8d74b34ad73c97f79fa
-      size: 191
+      md5: 039ea6d041c1830e00753b17e75843a2
+      size: 190

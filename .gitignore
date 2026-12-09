@@ -231,3 +231,8 @@ models/
 
 # metriques produites
 reports/
+
+mlruns/
+mlartifacts/
+mlflow.db
+
